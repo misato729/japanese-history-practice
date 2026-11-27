@@ -1,5 +1,17 @@
 # 検証手順
 
+## 毎日の本番スモークテスト
+
+`.github/workflows/smoke.yml` は毎日09:17 JST（00:17 UTC）に実行します。Actionsの `Daily production smoke` → `Run workflow` から手動実行も可能です。GitHubのスケジュールには遅延があり得ます（[公式仕様](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)）。
+
+`node scripts/smoke.mjs` で本番トップ・ログインのアプリHTML、トップが参照するJS/CSS各1件、同一オリジン経由のhealth JSON、DBへのSELECTを伴う公開更新履歴APIを検査します。HTTP 200だけでなく応答形式も検査し、HTMLへの誤転送を検出します。各リクエスト15秒・最大3回、再試行間隔3秒、ジョブ全体5分です。固定項目名と成否だけを出力し、応答本文や秘密値を保存・アップロードしません。Secretsや追加パッケージは不要です。
+
+これは公開サービスの疎通確認です。ブラウザでのJS実行、認証、解答保存、決済操作は検査範囲外です。問題API取得やDB更新も行いません。失敗はActionsの失敗として記録され、通知はGitHub側の個人通知設定に従います。
+
+検査自身の失敗検出は `node --test scripts/smoke.test.mjs` で確認します。
+
+2026-11-27の追加時検証：回帰テスト5件、本番6項目のスモーク、差分空白検査、Git追跡対象・全履歴の資料保護検査が成功。初回は `/login` の正規URL転送を検出し、`/login/` に修正後の本番再検証で全項目が初回応答で成功しました。
+
 ## Netlifyの静的生成
 
 CIの`netlify-static`ジョブは既存の検査完了後、Ubuntu 24.04の新しいチェックアウトで実行します。Node版・base・command・publish・環境変数は`netlify.toml`（production上書きを含む）を読み、`NETLIFY=true`・`CI=true`で`npm ci`と生成コマンドを実行します。CI側に`NITRO_PRESET=static`を重複定義しないため、配信設定からpresetを除いて出力先が変わる回帰も検知できます。
