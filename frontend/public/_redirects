@@ -1,2 +1,4 @@
+https://japanese-history-practice.netlify.app/*  https://japanese-history.misato-lab.com/:splat  301!
+http://japanese-history-practice.netlify.app/*  https://japanese-history.misato-lab.com/:splat  301!
 /api/*  https://japanese-history-practice.fly.dev/api/:splat  200!
 /*  /200.html  200

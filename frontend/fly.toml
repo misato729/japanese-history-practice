@@ -11,9 +11,9 @@ release_command_timeout = "15m0s"
 
 [env]
 APP_ENV = "production"
-BETTER_AUTH_URL = "https://japanese-history-practice.netlify.app"
-CORS_ORIGINS = "https://japanese-history-practice.netlify.app"
-FRONTEND_URL = "https://japanese-history-practice.netlify.app"
+BETTER_AUTH_URL = "https://japanese-history.misato-lab.com"
+CORS_ORIGINS = "https://japanese-history.misato-lab.com,https://japanese-history-practice.netlify.app"
+FRONTEND_URL = "https://japanese-history.misato-lab.com"
 NITRO_HOST = "0.0.0.0"
 NITRO_PORT = "3000"
 NODE_ENV = "production"

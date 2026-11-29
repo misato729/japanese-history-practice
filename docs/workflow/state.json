@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "revision": 206,
-  "updated_at": "2026-11-03T23:48:19.610Z",
+  "revision": 209,
+  "updated_at": "2026-11-29T02:50:56.472Z",
   "workspace_relative_to_repo": ".",
-  "active_context": "development",
-  "last_checkpoint": "docs/workflow/handoffs/2026-11-03T23-48-19-610Z-r206.json",
+  "active_context": "operations",
+  "last_checkpoint": "docs/workflow/handoffs/2026-11-29T02-50-56-472Z-r209.json",
   "gate_policy": {
     "version": 1,
     "legacy_task_ids": []
@@ -4590,6 +4590,70 @@
             "outcome": "passed",
             "summary": "限定送信と全CI成功。依頼範囲の本番反映/設定保持/実ログインPCSPと0件通知、独立最終レビューPASS。テンプレートは送信のみ",
             "at": "2026-11-03T23:48:19.205Z",
+            "failed_criteria": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "custom_domain_20261129",
+      "context": "operations",
+      "title": "日本史ラボをjapanese-history.misato-lab.comへ接続する",
+      "status": "done",
+      "depends_on": [],
+      "authorization": "requested",
+      "request_ref": "2026-11-29 このチャットのユーザー依頼",
+      "next_action": "追加依頼を待つ。新URLでは再ログインが必要。実課金・実メール配送は未確認",
+      "evidence": [
+        "docs/domain-migration-20261129.md",
+        "docs/domain-migration-review-20261129.md"
+      ],
+      "last_verified_at": "2026-11-29T02:50:11.910Z",
+      "verification_scope": "HTTPS証明書検証・Chrome新URL通常アクセス・HTTP主要4画面/health200とme401・PC1440/SP390・GAS新URL再読込・2VM設定保持を確認。既存GAS/mail8単体とCORS結果を同一設定から継承。実メール/実ログイン/実購入は未実施。",
+      "acceptance": [
+        {
+          "id": "checks",
+          "kind": "automated",
+          "description": "DNS・HTTPS・API疎通とURL設定、対象外設定の保持を確認する",
+          "verification": "DNSとNetlify画面、公開HTTP、Flyの既存2VM設定差分を確認",
+          "status": "passed",
+          "evidence": [
+            "docs/domain-migration-20261129.md"
+          ],
+          "checked_at": "2026-11-29T02:50:11.910Z"
+        },
+        {
+          "id": "review",
+          "kind": "review",
+          "description": "URL変更が認証・パスワード再設定・購入戻り先に適切に反映される",
+          "verification": "別担当が設定変更と参照実装、適用証拠を確認",
+          "status": "passed",
+          "evidence": [
+            "docs/domain-migration-review-20261129.md"
+          ],
+          "checked_at": "2026-11-29T02:50:38.907Z",
+          "reviewer": "domain_review"
+        }
+      ],
+      "execution": {
+        "worker": "root",
+        "max_attempts": 3,
+        "attempts": [
+          {
+            "number": 1,
+            "outcome": "failed",
+            "summary": "DNSとURL設定は反映済み。TLS発行と公開確認が未達、一時旧URL復帰は自動承認審査に拒否され承認待ち",
+            "at": "2026-11-29T02:44:50.131Z",
+            "failed_criteria": [
+              "checks",
+              "review"
+            ]
+          },
+          {
+            "number": 2,
+            "outcome": "passed",
+            "summary": "HTTPS有効化後にFly/GASを新URLへ同期。主要画面/API・PC/SP・対象外設定保持と独立最終PASSを確認",
+            "at": "2026-11-29T02:50:51.213Z",
             "failed_criteria": []
           }
         ]
