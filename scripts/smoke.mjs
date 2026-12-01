@@ -1,6 +1,6 @@
 import { pathToFileURL } from 'node:url'
 
-const base = 'https://japanese-history-practice.netlify.app'
+const base = 'https://japanese-history.misato-lab.com'
 
 export async function checkResponse(response, kind) {
   if (response.status !== 200) throw new Error(`HTTP ${response.status}`)

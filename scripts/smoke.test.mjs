@@ -15,7 +15,12 @@ const options = { fetcher, report: () => {}, pause: async () => {} }
 
 test('all public checks pass, including an empty updates table', async () => {
   const paths = []
-  assert.equal(await runSmoke({ ...options, fetcher: url => { paths.push(url.pathname); return fetcher(url) } }), true)
+  assert.equal(await runSmoke({ ...options, fetcher: (url, init) => {
+    assert.equal(url.origin, 'https://japanese-history.misato-lab.com')
+    assert.equal(init.redirect, 'error')
+    paths.push(url.pathname)
+    return fetcher(url)
+  } }), true)
   assert.deepEqual(paths, ['/', '/login/', '/_nuxt/app.js', '/_nuxt/app.css', '/api/v1/health', '/api/v1/updates'])
 })
 test('HTML fallback cannot pass as JSON or a static asset', async () => {
