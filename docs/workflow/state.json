@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "revision": 209,
-  "updated_at": "2026-11-29T02:50:56.472Z",
+  "revision": 214,
+  "updated_at": "2026-12-14T09:42:33.141Z",
   "workspace_relative_to_repo": ".",
   "active_context": "operations",
-  "last_checkpoint": "docs/workflow/handoffs/2026-11-29T02-50-56-472Z-r209.json",
+  "last_checkpoint": "docs/workflow/handoffs/2026-12-14T09-42-33-141Z-r214.json",
   "gate_policy": {
     "version": 1,
     "legacy_task_ids": []
@@ -4654,6 +4654,147 @@
             "outcome": "passed",
             "summary": "HTTPS有効化後にFly/GASを新URLへ同期。主要画面/API・PC/SP・対象外設定保持と独立最終PASSを確認",
             "at": "2026-11-29T02:50:51.213Z",
+            "failed_criteria": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "author_mock_sets_11_15",
+      "context": "product",
+      "title": "模試11〜15を過去問形式・難度と山川原典に沿って作成する",
+      "status": "done",
+      "depends_on": [],
+      "authorization": "requested",
+      "request_ref": "2026-12-11 ユーザー: 模試11~15を作成してください。模試8〜10の形式・配点・許容文言方針を継承。",
+      "next_action": "冊子での確認。DB登録・採点規則カタログ登録・公開・Git送信は未実施で、追加の明示依頼を待つ。",
+      "evidence": [
+        "local-only/mocks-11-15-20261211/検証結果.md",
+        "local-only/mocks-11-15-20261211/output/README.md",
+        "local-only/mocks-11-15-20261211/file-manifest.json",
+        "local-only/mocks-11-15-20261211/reviews/automated-check.json",
+        "local-only/mocks-11-15-20261211/reviews/essay-rule-check.json",
+        "local-only/mocks-11-15-20261211/reviews/duplicate-audit.json",
+        "local-only/mocks-11-15-20261211/reviews/fixes-r1.json",
+        "local-only/mocks-11-15-20261211/reviews/fixes-r2.json"
+      ],
+      "last_verified_at": "2026-12-14T04:28:32.000Z",
+      "verification_scope": "5セット150問（各4大問・四択20/語句8/論述2）。構造・手掛かり・先行漏れ候補・既存300問との重複・論述採点（10問38要素489例、2595ケース）を自動検査。全20大問を作者と別の担当が盲解と原典照合でレビューし、修正後に再レビューと最終確認で合格。用語集の一部頁はOCR行での確認。Markdown納品のみで、DB登録・採点規則カタログ登録・実画面確認・公開・PDF・Git送信は対象外。実測正答率による難度の同等性は未確認。",
+      "acceptance": [
+        {
+          "id": "structure",
+          "kind": "automated",
+          "description": "5セット150問、各4大問・四択20/語句8/論述2、出典画像・全肢・参照・論述採点規則・非露出・既存300問との重複を検査",
+          "verification": "ローカルの構造/出典画像/最短解法/採点規則検査を全件実施",
+          "status": "passed",
+          "evidence": [
+            "local-only/mocks-11-15-20261211/reviews/automated-check.json",
+            "local-only/mocks-11-15-20261211/reviews/essay-rule-check.json",
+            "local-only/mocks-11-15-20261211/reviews/duplicate-audit.json",
+            "local-only/mocks-11-15-20261211/検証結果.md"
+          ],
+          "checked_at": "2026-12-14T04:28:32.000Z"
+        },
+        {
+          "id": "independent_review",
+          "kind": "review",
+          "description": "代表大問と全150問を作者と別担当が盲解し、原典・唯一解・誤答肢・最短解法・論述許容表現を確認",
+          "verification": "正答を隠した盲解と原画像・全肢・採点要素の再判定、指摘の解決",
+          "status": "passed",
+          "evidence": [
+            "local-only/mocks-11-15-20261211/reviews/fixes-r1.json",
+            "local-only/mocks-11-15-20261211/reviews/fixes-r2.json",
+            "local-only/mocks-11-15-20261211/reviews/independent-final-fx2.json",
+            "local-only/mocks-11-15-20261211/reviews/independent-s11-g1-fx1.json",
+            "local-only/mocks-11-15-20261211/reviews/independent-s11-g2-fx1.json",
+            "local-only/mocks-11-15-20261211/reviews/independent-s11-g3-fx1.json",
+            "local-only/mocks-11-15-20261211/reviews/independent-s11-g4-fx1.json",
+            "local-only/mocks-11-15-20261211/reviews/independent-s12-g1-fx1.json",
+            "local-only/mocks-11-15-20261211/reviews/independent-s12-g2-fx1.json",
+            "local-only/mocks-11-15-20261211/reviews/independent-s12-g3-fx1.json",
+            "local-only/mocks-11-15-20261211/reviews/independent-s12-g4-fx1.json",
+            "local-only/mocks-11-15-20261211/reviews/independent-s13-g1-fx1.json",
+            "local-only/mocks-11-15-20261211/reviews/independent-s13-g2-fx1.json",
+            "local-only/mocks-11-15-20261211/reviews/independent-s13-g3-fx1.json",
+            "local-only/mocks-11-15-20261211/reviews/independent-s13-g4-fx1.json",
+            "local-only/mocks-11-15-20261211/reviews/independent-s14-g1-fx1.json",
+            "local-only/mocks-11-15-20261211/reviews/independent-s14-g2-fx1.json",
+            "local-only/mocks-11-15-20261211/reviews/independent-s14-g3-fx1.json",
+            "local-only/mocks-11-15-20261211/reviews/independent-s14-g4-fx1.json",
+            "local-only/mocks-11-15-20261211/reviews/independent-s15-g1-fx1.json",
+            "local-only/mocks-11-15-20261211/reviews/independent-s15-g2-fx1.json",
+            "local-only/mocks-11-15-20261211/reviews/independent-s15-g3-fx1.json",
+            "local-only/mocks-11-15-20261211/reviews/independent-s15-g4-fx1.json"
+          ],
+          "checked_at": "2026-12-14T04:28:32.000Z",
+          "reviewer": "作者（root）と別の独立レビュー担当（一般エージェント）：初回9名、再レビュー3名、最終確認1名"
+        }
+      ],
+      "execution": {
+        "worker": "root",
+        "max_attempts": 3,
+        "attempts": [
+          {
+            "number": 1,
+            "outcome": "passed",
+            "summary": "模試11〜15の全150問と論述規則の自動検査・独立レビュー・再レビュー・最終確認を完了。Markdown成果物と機械処理データをローカル専用領域に作成。",
+            "at": "2026-12-14T04:28:36.928Z",
+            "failed_criteria": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "publish_mocks_11_15",
+      "context": "operations",
+      "title": "模試11〜15を両DBへ追加して公開し、Gitへ送信する",
+      "status": "done",
+      "depends_on": [
+        "author_mock_sets_11_15"
+      ],
+      "authorization": "requested",
+      "request_ref": "2026-12-14 ユーザー: OKです。DB登録・公開・コミット・pushしてください",
+      "next_action": "Git送信後のCI・Netlify配信結果は完了報告で示す。追加依頼を待つ。",
+      "evidence": [
+        "docs/mock-11-15-publication-20261214.md"
+      ],
+      "last_verified_at": "2026-12-14T09:42:19.000Z",
+      "verification_scope": "ローカルと本番へ150問・10採点規則を登録公開。既存300問と19表保持、独立_test反復0、本番再実行変更0。ローカルAPI全150問と論述10問8点、両VMで30pins、本番カタログ15×30と有料枠の匿名401、ローカルPC/SP確認。本番での有料会員としての回答操作は未実施。",
+      "acceptance": [
+        {
+          "id": "registration",
+          "kind": "automated",
+          "description": "150問登録と再実行0・既存保持・論述10・公開APIを確認",
+          "verification": "独立_testと両DBのWriter transaction、全件GET、採点検査",
+          "status": "passed",
+          "evidence": [
+            "docs/mock-11-15-publication-20261214.md"
+          ],
+          "checked_at": "2026-12-14T09:42:19.000Z"
+        },
+        {
+          "id": "independent",
+          "kind": "review",
+          "description": "変換・登録処理・カタログ・固定定義を独立確認",
+          "verification": "別担当レビューとPC/SP操作",
+          "status": "passed",
+          "evidence": [
+            "docs/mock-11-15-publication-20261214.md",
+            "local-only/mocks-11-15-publication/review-registration.md"
+          ],
+          "checked_at": "2026-12-14T09:42:19.000Z",
+          "reviewer": "registration_review（作者と別の一般エージェント）"
+        }
+      ],
+      "execution": {
+        "worker": "root",
+        "max_attempts": 3,
+        "attempts": [
+          {
+            "number": 1,
+            "outcome": "passed",
+            "summary": "模試11〜15の両DB登録と本番公開、既存保持、独立テスト、独立レビュー、API・採点・PC/SP検査を完了。",
+            "at": "2026-12-14T09:42:32.498Z",
             "failed_criteria": []
           }
         ]

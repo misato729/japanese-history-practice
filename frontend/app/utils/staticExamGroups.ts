@@ -339,5 +339,175 @@ export const STATIC_EXAM_GROUPS: Record<number, { id: number; group_number: numb
         24
       ]
     }
+  ],
+  "11": [
+    {
+      "id": 41,
+      "group_number": 1,
+      "title": "狩猟・採集の暮らしから小国の分立へ",
+      "question_numbers": [
+        1
+      ]
+    },
+    {
+      "id": 42,
+      "group_number": 2,
+      "title": "鎌倉時代の文化と信仰",
+      "question_numbers": [
+        9
+      ]
+    },
+    {
+      "id": 43,
+      "group_number": 3,
+      "title": "ヨーロッパ人の来航と織豊政権",
+      "question_numbers": [
+        16
+      ]
+    },
+    {
+      "id": 44,
+      "group_number": 4,
+      "title": "明治初期の諸改革と殖産興業",
+      "question_numbers": [
+        23
+      ]
+    }
+  ],
+  "12": [
+    {
+      "id": 45,
+      "group_number": 1,
+      "title": "飛鳥・白鳳の文化と国家形成",
+      "question_numbers": [
+        1
+      ]
+    },
+    {
+      "id": 46,
+      "group_number": 2,
+      "title": "モンゴル襲来と鎌倉幕府の変質",
+      "question_numbers": [
+        8
+      ]
+    },
+    {
+      "id": 47,
+      "group_number": 3,
+      "title": "江戸幕府の成立と朝廷・寺社・対外の統制",
+      "question_numbers": [
+        16
+      ]
+    },
+    {
+      "id": 48,
+      "group_number": 4,
+      "title": "日清・日露戦争と大陸政策",
+      "question_numbers": [
+        24
+      ]
+    }
+  ],
+  "13": [
+    {
+      "id": 49,
+      "group_number": 1,
+      "title": "奈良時代の政治と天平文化",
+      "question_numbers": [
+        1
+      ]
+    },
+    {
+      "id": 50,
+      "group_number": 2,
+      "title": "院政と平氏政権",
+      "question_numbers": [
+        9
+      ]
+    },
+    {
+      "id": 51,
+      "group_number": 3,
+      "title": "元禄・正徳期の政治と文化",
+      "question_numbers": [
+        16
+      ]
+    },
+    {
+      "id": 52,
+      "group_number": 4,
+      "title": "大正期の政治・外交と社会運動",
+      "question_numbers": [
+        23
+      ]
+    }
+  ],
+  "14": [
+    {
+      "id": 53,
+      "group_number": 1,
+      "title": "平安初期の政治改革と弘仁・貞観文化",
+      "question_numbers": [
+        1
+      ]
+    },
+    {
+      "id": 54,
+      "group_number": 2,
+      "title": "建武の新政と南北朝の動乱",
+      "question_numbers": [
+        8
+      ]
+    },
+    {
+      "id": 55,
+      "group_number": 3,
+      "title": "桃山文化と寛永期の文化",
+      "question_numbers": [
+        16
+      ]
+    },
+    {
+      "id": 56,
+      "group_number": 4,
+      "title": "満洲事変から太平洋戦争へ",
+      "question_numbers": [
+        24
+      ]
+    }
+  ],
+  "15": [
+    {
+      "id": 57,
+      "group_number": 1,
+      "title": "摂関政治の確立と武士の成長",
+      "question_numbers": [
+        1
+      ]
+    },
+    {
+      "id": 58,
+      "group_number": 2,
+      "title": "応仁の乱と室町文化の広がり",
+      "question_numbers": [
+        9
+      ]
+    },
+    {
+      "id": 59,
+      "group_number": 3,
+      "title": "開国と幕末の政局",
+      "question_numbers": [
+        16
+      ]
+    },
+    {
+      "id": 60,
+      "group_number": 4,
+      "title": "高度経済成長と社会の変容",
+      "question_numbers": [
+        23
+      ]
+    }
   ]
 }
