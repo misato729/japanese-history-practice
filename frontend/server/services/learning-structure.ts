@@ -122,7 +122,7 @@ async function assertPublishedSet(examNumber:number,db:Database,config:ExamConfi
  }
 }
 export {assertPublishedSet}
-type Options={db?:Database;config?:ExamConfiguration;groupIds?:number[]}
+type Options={reviewedPassage?:{id:number;from:unknown;to:unknown};db?:Database;config?:ExamConfiguration;groupIds?:number[]}
 export async function saveExamSet(raw:unknown,options:Options={}):Promise<ExamSet>{
  const config=options.config??configuration
  if(!record(raw))return invalid('教材を指定してください')
@@ -185,7 +185,14 @@ export async function saveQuestionGroup(id:number,raw:unknown,options:Options={}
     if(refs.total)invalid('参照されている共通本文は削除できません。先に小問の参照を解除してください')
     await query('DELETE FROM group_passages WHERE id=$1',[previous.id],db)
    }
-   if(changedPassageIds.length){
+   // Only a reviewed single passage replacement can retain its answer history.
+   if(options.reviewedPassage){
+    const r=options.reviewedPassage, old=before.passages[0], next=raw.passages[0]
+    if(before.passages.length!==1 || raw.passages.length!==1 || !old || !record(next) ||
+       old.id!==r.id || next.id!==old.id || next.label!==old.label ||
+       !isDeepStrictEqual(old.content_blocks,r.from) || !isDeepStrictEqual(validateBlocks(next.content_blocks,'question',false),r.to))
+     fail(409,'content_conflict','確認済みの本文修正と一致しません')
+   }else if(changedPassageIds.length){
     const affected=await query<{question_id:number}>('SELECT DISTINCT question_id FROM question_passage_references WHERE passage_id=ANY($1::bigint[])',[changedPassageIds],db)
     const qids=affected.map(q=>q.question_id)
     if(qids.length){

@@ -509,5 +509,175 @@ export const STATIC_EXAM_GROUPS: Record<number, { id: number; group_number: numb
         23
       ]
     }
+  ],
+  "16": [
+    {
+      "id": 61,
+      "group_number": 1,
+      "title": "古代の仏教と神々の信仰",
+      "question_numbers": [
+        1
+      ]
+    },
+    {
+      "id": 62,
+      "group_number": 2,
+      "title": "執権政治の展開と武士の社会",
+      "question_numbers": [
+        8
+      ]
+    },
+    {
+      "id": 63,
+      "group_number": 3,
+      "title": "享保の改革と田沼時代",
+      "question_numbers": [
+        16
+      ]
+    },
+    {
+      "id": 64,
+      "group_number": 4,
+      "title": "自由民権運動と立憲国家の成立",
+      "question_numbers": [
+        24
+      ]
+    }
+  ],
+  "17": [
+    {
+      "id": 65,
+      "group_number": 1,
+      "title": "大化改新から律令国家の成立へ",
+      "question_numbers": [
+        1
+      ]
+    },
+    {
+      "id": 66,
+      "group_number": 2,
+      "title": "戦国大名の分国支配と都市の発展",
+      "question_numbers": [
+        9
+      ]
+    },
+    {
+      "id": 67,
+      "group_number": 3,
+      "title": "寛政の改革と化政文化",
+      "question_numbers": [
+        16
+      ]
+    },
+    {
+      "id": 68,
+      "group_number": 4,
+      "title": "条約改正と明治の文化",
+      "question_numbers": [
+        23
+      ]
+    }
+  ],
+  "18": [
+    {
+      "id": 69,
+      "group_number": 1,
+      "title": "古墳文化とヤマト政権",
+      "question_numbers": [
+        1
+      ]
+    },
+    {
+      "id": 70,
+      "group_number": 2,
+      "title": "鎌倉時代の社会・経済と惣村の形成",
+      "question_numbers": [
+        8
+      ]
+    },
+    {
+      "id": 71,
+      "group_number": 3,
+      "title": "鎖国下の対外関係と近世の産業・交通",
+      "question_numbers": [
+        16
+      ]
+    },
+    {
+      "id": 72,
+      "group_number": 4,
+      "title": "第一次世界大戦期から昭和初期の経済・社会と市民文化",
+      "question_numbers": [
+        24
+      ]
+    }
+  ],
+  "19": [
+    {
+      "id": 73,
+      "group_number": 1,
+      "title": "国風文化と浄土信仰",
+      "question_numbers": [
+        1
+      ]
+    },
+    {
+      "id": 74,
+      "group_number": 2,
+      "title": "室町幕府の政治と東アジアとの交易",
+      "question_numbers": [
+        9
+      ]
+    },
+    {
+      "id": 75,
+      "group_number": 3,
+      "title": "天保の改革と雄藩・新しい学問",
+      "question_numbers": [
+        16
+      ]
+    },
+    {
+      "id": 76,
+      "group_number": 4,
+      "title": "占領下の改革と講和",
+      "question_numbers": [
+        23
+      ]
+    }
+  ],
+  "20": [
+    {
+      "id": 77,
+      "group_number": 1,
+      "title": "地方政治の変容と荘園の発達",
+      "question_numbers": [
+        1
+      ]
+    },
+    {
+      "id": 78,
+      "group_number": 2,
+      "title": "室町時代の産業・流通と貨幣",
+      "question_numbers": [
+        8
+      ]
+    },
+    {
+      "id": 79,
+      "group_number": 3,
+      "title": "近世の教育・学問と思想",
+      "question_numbers": [
+        16
+      ]
+    },
+    {
+      "id": 80,
+      "group_number": 4,
+      "title": "経済大国への歩みと冷戦後の日本",
+      "question_numbers": [
+        24
+      ]
+    }
   ]
 }

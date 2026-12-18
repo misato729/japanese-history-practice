@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "revision": 214,
-  "updated_at": "2026-12-14T09:42:33.141Z",
+  "revision": 225,
+  "updated_at": "2026-12-18T08:31:34.712Z",
   "workspace_relative_to_repo": ".",
   "active_context": "operations",
-  "last_checkpoint": "docs/workflow/handoffs/2026-12-14T09-42-33-141Z-r214.json",
+  "last_checkpoint": "docs/workflow/handoffs/2026-12-18T08-31-34-712Z-r225.json",
   "gate_policy": {
     "version": 1,
     "legacy_task_ids": []
@@ -4795,6 +4795,299 @@
             "outcome": "passed",
             "summary": "模試11〜15の両DB登録と本番公開、既存保持、独立テスト、独立レビュー、API・採点・PC/SP検査を完了。",
             "at": "2026-12-14T09:42:32.498Z",
+            "failed_criteria": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "author_mock_sets_16_20",
+      "context": "product",
+      "title": "模試16〜20を過去問形式・難度と山川原典に沿って作成する",
+      "status": "done",
+      "depends_on": [],
+      "authorization": "requested",
+      "request_ref": "2026-12-14 ユーザー: 模試16~20を作成してください。模試11〜15の形式・配点・許容文言方針・手順を継承。",
+      "next_action": "冊子での確認。DB登録・採点規則カタログ登録・公開・Git送信は未実施で、追加の明示依頼を待つ。教科書の字句の長い一致（40字以上80欄）の言い換えの要否はユーザー判断待ち。",
+      "evidence": [
+        "local-only/mocks-16-20-20261214/検証結果.md",
+        "local-only/mocks-16-20-20261214/output/README.md",
+        "local-only/mocks-16-20-20261214/file-manifest.json",
+        "local-only/mocks-16-20-20261214/reviews/automated-check.json",
+        "local-only/mocks-16-20-20261214/reviews/essay-rule-check.json",
+        "local-only/mocks-16-20-20261214/reviews/duplicate-audit.json",
+        "local-only/mocks-16-20-20261214/reviews/final-check-edits.json",
+        "local-only/mocks-16-20-20261214/reviews/final-check-sets.json"
+      ],
+      "last_verified_at": "2026-12-16T10:27:11.000Z",
+      "verification_scope": "5セット150問（各4大問・四択20/語句8/論述2）。構造・手掛かり・先行漏れ候補（1ファイルずつ）・既存450問（模試1〜15）との重複・論述採点（10問32要素454例、2380ケース）を自動検査。全20大問を作者と別の担当が盲解と原典照合でレビューし、修正後に再確認（16大問）、調整役の変更と組替え後の模試単位・ツール変更を別担当2名が最終確認して合格。文化史の配分のため形式が同じ位置で大問を組替え（模試19は9問で目安超過）。用語集の一部頁はOCR行での確認。Markdown納品のみで、DB登録・採点規則カタログ登録・実画面確認・公開・PDF・Git送信は対象外。実測正答率による難度の同等性は未確認。",
+      "acceptance": [
+        {
+          "id": "structure",
+          "kind": "automated",
+          "description": "5セット150問、各4大問・四択20/語句8/論述2、出典画像・全肢・参照・論述採点規則・非露出・既存450問との重複を検査",
+          "verification": "ローカルの構造/出典画像/最短解法/採点規則検査を全件実施",
+          "status": "passed",
+          "evidence": [
+            "local-only/mocks-16-20-20261214/reviews/automated-check.json",
+            "local-only/mocks-16-20-20261214/reviews/essay-rule-check.json",
+            "local-only/mocks-16-20-20261214/reviews/duplicate-audit.json",
+            "local-only/mocks-16-20-20261214/検証結果.md"
+          ],
+          "checked_at": "2026-12-16T10:27:11.000Z"
+        },
+        {
+          "id": "independent_review",
+          "kind": "review",
+          "description": "代表大問と全150問を作者と別担当が盲解し、原典・唯一解・誤答肢・最短解法・論述許容表現を確認",
+          "verification": "正答を隠した盲解と原画像・全肢・採点要素の再判定、指摘の解決",
+          "status": "passed",
+          "evidence": [
+            "local-only/mocks-16-20-20261214/reviews/final-check-edits.json",
+            "local-only/mocks-16-20-20261214/reviews/final-check-sets.json",
+            "local-only/mocks-16-20-20261214/reviews/independent-s16-g1.json",
+            "local-only/mocks-16-20-20261214/reviews/independent-s16-g2.json",
+            "local-only/mocks-16-20-20261214/reviews/independent-s16-g3.json",
+            "local-only/mocks-16-20-20261214/reviews/independent-s16-g4.json",
+            "local-only/mocks-16-20-20261214/reviews/independent-s17-g1.json",
+            "local-only/mocks-16-20-20261214/reviews/independent-s17-g2.json",
+            "local-only/mocks-16-20-20261214/reviews/independent-s17-g3.json",
+            "local-only/mocks-16-20-20261214/reviews/independent-s17-g4.json",
+            "local-only/mocks-16-20-20261214/reviews/independent-s18-g1.json",
+            "local-only/mocks-16-20-20261214/reviews/independent-s18-g2.json",
+            "local-only/mocks-16-20-20261214/reviews/independent-s18-g3.json",
+            "local-only/mocks-16-20-20261214/reviews/independent-s18-g4.json",
+            "local-only/mocks-16-20-20261214/reviews/independent-s19-g1.json",
+            "local-only/mocks-16-20-20261214/reviews/independent-s19-g2.json",
+            "local-only/mocks-16-20-20261214/reviews/independent-s19-g3.json",
+            "local-only/mocks-16-20-20261214/reviews/independent-s19-g4.json",
+            "local-only/mocks-16-20-20261214/reviews/independent-s20-g1.json",
+            "local-only/mocks-16-20-20261214/reviews/independent-s20-g2.json",
+            "local-only/mocks-16-20-20261214/reviews/independent-s20-g3.json",
+            "local-only/mocks-16-20-20261214/reviews/independent-s20-g4.json",
+            "local-only/mocks-16-20-20261214/reviews/recheck-s16-g1.json",
+            "local-only/mocks-16-20-20261214/reviews/recheck-s16-g2.json",
+            "local-only/mocks-16-20-20261214/reviews/recheck-s16-g3.json",
+            "local-only/mocks-16-20-20261214/reviews/recheck-s16-g4.json",
+            "local-only/mocks-16-20-20261214/reviews/recheck-s17-g1.json",
+            "local-only/mocks-16-20-20261214/reviews/recheck-s17-g2.json",
+            "local-only/mocks-16-20-20261214/reviews/recheck-s17-g3.json",
+            "local-only/mocks-16-20-20261214/reviews/recheck-s17-g4.json",
+            "local-only/mocks-16-20-20261214/reviews/recheck-s18-g1.json",
+            "local-only/mocks-16-20-20261214/reviews/recheck-s18-g2.json",
+            "local-only/mocks-16-20-20261214/reviews/recheck-s18-g3.json",
+            "local-only/mocks-16-20-20261214/reviews/recheck-s19-g1.json",
+            "local-only/mocks-16-20-20261214/reviews/recheck-s19-g2.json",
+            "local-only/mocks-16-20-20261214/reviews/recheck-s19-g3.json",
+            "local-only/mocks-16-20-20261214/reviews/recheck-s20-g2.json",
+            "local-only/mocks-16-20-20261214/reviews/recheck-s20-g3.json",
+            "local-only/mocks-16-20-20261214/reviews/recheck2-s16-g1.json",
+            "local-only/mocks-16-20-20261214/reviews/recheck2-s16-g3.json",
+            "local-only/mocks-16-20-20261214/reviews/recheck2-s16-g4.json",
+            "local-only/mocks-16-20-20261214/reviews/recheck2-s17-g1.json",
+            "local-only/mocks-16-20-20261214/reviews/recheck2-s17-g4.json",
+            "local-only/mocks-16-20-20261214/reviews/recheck2-s18-g1.json",
+            "local-only/mocks-16-20-20261214/reviews/recheck2-s18-g2.json",
+            "local-only/mocks-16-20-20261214/reviews/recheck2-s18-g3.json"
+          ],
+          "checked_at": "2026-12-16T10:27:11.000Z",
+          "reviewer": "作者（root）と別の独立レビュー担当（一般エージェント）：初回20名、再確認10名、最終確認2名"
+        }
+      ],
+      "execution": {
+        "worker": "root",
+        "max_attempts": 3,
+        "attempts": [
+          {
+            "number": 1,
+            "outcome": "passed",
+            "summary": "模試16〜20の全150問と論述規則の自動検査・独立レビュー（初回20大問）・修正後の再確認・最終確認（調整役の変更と組替え後の模試単位・ツール）を完了。Markdown成果物と機械処理データをローカル専用領域に作成。",
+            "at": "2026-12-16T10:27:17.662Z",
+            "failed_criteria": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "paraphrase_mocks_16_20",
+      "context": "product",
+      "title": "模試16〜20の解説・本文で教科書・用語集とほぼ同じ字句が長く続く箇所を言い換える",
+      "status": "doing",
+      "depends_on": [],
+      "authorization": "requested",
+      "request_ref": "2026-12-16 ユーザー: 言い換える（教科書と40字以上同じ箇所を、模試16〜20はDB登録前に言い換え、公開済みの模試11〜15も同じ基準で見直す、への回答）。",
+      "next_action": "大問ごとに修正担当が言い換え、別担当が再確認する。",
+      "evidence": [],
+      "last_verified_at": null,
+      "verification_scope": "",
+      "acceptance": [
+        {
+          "id": "structure",
+          "kind": "automated",
+          "description": "学習者に見える欄で教科書・用語集との近似一致40字以上を解消（史料の引用・用語の列挙は理由付きの例外）。150問の構造・手掛かり・先行漏れ・論述採点・重複の検査を再実施",
+          "verification": "work/overlap_scan.py（OCRの誤読・ルビ混入を許す近似一致）、compile/lint/先行漏れ（1ファイルずつ）/論述採点/重複監査を全件実施",
+          "status": "pending",
+          "evidence": [],
+          "checked_at": null
+        },
+        {
+          "id": "independent_review",
+          "kind": "review",
+          "description": "全変更欄を作者・修正担当と別の担当が変更前と照合し、事実・正答・採点の不変、新しい漏れ・手掛かりのないこと、変更した選択肢・本文の盲解を確認",
+          "verification": "変更前後の差分を欄ごとに照合し、意味が変わりうる箇所を原画像で確認。選択肢・本文を変えた問は正答を隠して盲解",
+          "status": "pending",
+          "evidence": [],
+          "checked_at": null
+        }
+      ],
+      "execution": {
+        "worker": "root",
+        "max_attempts": 3,
+        "attempts": []
+      }
+    },
+    {
+      "id": "paraphrase_mocks_11_15",
+      "context": "product",
+      "title": "公開済みの模試11〜15の原稿で教科書・用語集とほぼ同じ字句が長く続く箇所を言い換える（本番反映は別途の明示依頼）",
+      "status": "doing",
+      "depends_on": [],
+      "authorization": "requested",
+      "request_ref": "2026-12-16 ユーザー: 言い換える（教科書と40字以上同じ箇所を、模試16〜20はDB登録前に言い換え、公開済みの模試11〜15も同じ基準で見直す、への回答）。",
+      "next_action": "模試16〜20の後に、公開時の記録を残した別フォルダで同じ手順を行う。本番DBへの反映は行わず確認を待つ。",
+      "evidence": [],
+      "last_verified_at": null,
+      "verification_scope": "",
+      "acceptance": [
+        {
+          "id": "structure",
+          "kind": "automated",
+          "description": "学習者に見える欄で教科書・用語集との近似一致40字以上を解消（史料の引用・用語の列挙は理由付きの例外）。150問の構造・手掛かり・先行漏れ・論述採点・重複の検査を再実施",
+          "verification": "work/overlap_scan.py（OCRの誤読・ルビ混入を許す近似一致）、compile/lint/先行漏れ（1ファイルずつ）/論述採点/重複監査を全件実施",
+          "status": "pending",
+          "evidence": [],
+          "checked_at": null
+        },
+        {
+          "id": "independent_review",
+          "kind": "review",
+          "description": "全変更欄を作者・修正担当と別の担当が変更前と照合し、事実・正答・採点の不変、新しい漏れ・手掛かりのないこと、変更した選択肢・本文の盲解を確認",
+          "verification": "変更前後の差分を欄ごとに照合し、意味が変わりうる箇所を原画像で確認。選択肢・本文を変えた問は正答を隠して盲解",
+          "status": "pending",
+          "evidence": [],
+          "checked_at": null
+        }
+      ],
+      "execution": {
+        "worker": "root",
+        "max_attempts": 3,
+        "attempts": []
+      }
+    },
+    {
+      "id": "revise_mock_overlap_40",
+      "context": "product",
+      "title": "山川2冊との40字以上の連続一致を全模試から解消",
+      "status": "done",
+      "depends_on": [],
+      "authorization": "requested",
+      "request_ref": "2026-12-18 全該当欄の改稿依頼",
+      "next_action": "DB・公開変更なし。必要時は明示依頼を待つ。",
+      "evidence": [
+        "local-only/revise40/検証結果.md"
+      ],
+      "last_verified_at": "2026-12-18T04:23:46.516Z",
+      "verification_scope": "改稿180欄、全600問再照合、採点4975件、変更範囲の独立確認。DB・公開未実施。",
+      "acceptance": [
+        {
+          "id": "checks",
+          "kind": "automated",
+          "description": "全600問の連続一致ゼロ",
+          "verification": "2冊全ページと再照合し構造・採点を検査",
+          "status": "passed",
+          "evidence": [
+            "local-only/revise40/検証結果.md"
+          ],
+          "checked_at": "2026-12-18T04:23:46.516Z"
+        },
+        {
+          "id": "review",
+          "kind": "review",
+          "description": "変更の独立確認",
+          "verification": "問題の盲解と解説・規則の差分検査",
+          "status": "passed",
+          "evidence": [
+            "local-only/revise40/検証結果.md"
+          ],
+          "checked_at": "2026-12-18T04:23:46.516Z",
+          "reviewer": "cross-review A B C and root for set15"
+        }
+      ],
+      "execution": {
+        "worker": "root-authoring",
+        "max_attempts": 3,
+        "attempts": [
+          {
+            "number": 1,
+            "outcome": "passed",
+            "summary": "全180欄を改稿。600問照合と論述検査・独立確認合格。",
+            "at": "2026-12-18T04:23:47.808Z",
+            "failed_criteria": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "publish_revised_20",
+      "context": "operations",
+      "title": "改稿版11〜20登録公開",
+      "status": "done",
+      "depends_on": [],
+      "authorization": "requested",
+      "request_ref": "2026-12-18 改稿版をDB登録・公開",
+      "next_action": "追加依頼待ち。Git未送信。",
+      "evidence": [
+        "local-only/pub40/公開結果.md",
+        "local-only/pub40/review.md"
+      ],
+      "last_verified_at": "2026-12-18T08:31:33.393Z",
+      "verification_scope": "教材登録・復元DB再実行・履歴保持・論述設定・公開画面確認",
+      "acceptance": [
+        {
+          "id": "checks",
+          "kind": "automated",
+          "description": "復元・登録・再実行・配信・画面確認",
+          "verification": "復元・登録・再実行・配信・画面確認",
+          "status": "passed",
+          "evidence": [
+            "local-only/pub40/公開結果.md",
+            "local-only/pub40/review.md"
+          ],
+          "checked_at": "2026-12-18T08:31:33.393Z"
+        },
+        {
+          "id": "review",
+          "kind": "review",
+          "description": "独立した変換・保持レビュー",
+          "verification": "独立した変換・保持レビュー",
+          "status": "passed",
+          "evidence": [
+            "local-only/pub40/公開結果.md",
+            "local-only/pub40/review.md"
+          ],
+          "checked_at": "2026-12-18T08:31:33.393Z",
+          "reviewer": "delivery_review"
+        }
+      ],
+      "execution": {
+        "worker": "root",
+        "max_attempts": 3,
+        "attempts": [
+          {
+            "number": 1,
+            "outcome": "passed",
+            "summary": "登録・公開と独立確認完了。全20セット。",
+            "at": "2026-12-18T08:31:33.724Z",
             "failed_criteria": []
           }
         ]

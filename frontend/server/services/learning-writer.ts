@@ -44,7 +44,7 @@ export async function validateCompleteExam(examNumber:number,db:Database,config:
  const missing=Array.from({length:config.exam.questions_per_exam},(_,i)=>i+1).filter(n=>!registered.has(n))
  if(missing.length)fail(422,'validation_error',`模擬試験${examNumber}を公開するには問1〜${config.exam.questions_per_exam}の登録が必要です。不足：${missing.map(n=>`問${n}`).join('、')}`,{base:['公開する試験セットの問題数が不足しています']})
 }
-type SaveOptions={id?:number;db?:Database;requireCompleteExam?:boolean;config?:ExamConfiguration}
+type SaveOptions={reviewedWording?:{from:string;to:string};id?:number;db?:Database;requireCompleteExam?:boolean;config?:ExamConfiguration}
 async function finishLegacyPublication(input:NormalizedQuestionInput,db:Database,config:ExamConfiguration,requireCompleteExam:boolean){
  if(input.group_id!==null||input.publication_status!=='published')return
  if(requireCompleteExam){
@@ -73,7 +73,15 @@ export async function saveQuestion(raw:QuestionInput,options:SaveOptions={}):Pro
    if(JSON.stringify(metadata(before))===JSON.stringify(metadata(input))&&(input.publication_status!=='published'||before.answer_type_locked)){await finishLegacyPublication(input,db,config,options.requireCompleteExam===true);return before}
   }
   const values:unknown[]=[input.exam_number,input.question_number,input.major_category_code,input.category_code,JSON.stringify(input.content_blocks),JSON.stringify(input.explanation_blocks),input.source_text,input.publication_status,input.is_cultural_history,input.is_art_history,input.cultural_history_category,input.group_id,input.group_question_number,input.answer_type,JSON.stringify(input.accepted_answers),JSON.stringify(input.input_constraints),JSON.stringify(input.source_references),JSON.stringify(input.essay_config)]
-  let id:number;const changed=before?materialDigest(before)!==materialDigest(input):false
+  let id:number;let changed=before?materialDigest(before)!==materialDigest(input):false
+  // Internal, independently reviewed wording-only revisions. Never read from the request body.
+  if(before && changed && options.reviewedWording){
+   const invariant=(q:QuestionInput|QuestionRecord)=>materialDigest({...q,explanation_blocks:[],choices:q.choices.map(c=>({...c,content_blocks:[]}))})
+   if(materialDigest(before)!==options.reviewedWording.from || materialDigest(input)!==options.reviewedWording.to ||
+      invariant(before)!==invariant(input) || before.exam_number!==input.exam_number || before.question_number!==input.question_number)
+    fail(409,'content_conflict','確認済みの文言修正と一致しません')
+   changed=false
+  }
   if(before){
    values.push(changed,before.id)
    await query(`UPDATE questions SET exam_number=$1,question_number=$2,major_category_code=$3,category_code=$4,content_blocks=$5::jsonb,explanation_blocks=$6::jsonb,source_text=$7,publication_status=$8::varchar,is_cultural_history=$9,is_art_history=$10,cultural_history_category=$11,group_id=$12,group_question_number=$13,answer_type=$14,accepted_answers=$15::jsonb,input_constraints=$16::jsonb,source_references=$17::jsonb,essay_config=$18::jsonb,content_version=content_version+CASE WHEN $19 THEN 1 ELSE 0 END,legacy_answer_compatible=legacy_answer_compatible AND NOT $19,answer_type_locked=answer_type_locked OR $8::varchar='published'::varchar,lock_version=lock_version+1,updated_at=NOW() WHERE id=$20`,values,db)
